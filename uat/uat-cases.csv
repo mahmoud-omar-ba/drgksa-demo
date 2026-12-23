@@ -1,0 +1,78 @@
+"Case ID","Flow","Type","Title","Precondition","Steps","Expected result","Result"
+"UAT-101","1 - Intake","Happy path","Submit an episode for an existing patient","The demo is open on v3/intake.html.","1. Search for a patient.
+2. Choose the first result.
+3. Choose the funding stream and the MDC.
+4. Write the admission reason.
+5. Press Review the episode.
+6. Confirm the coding checks.
+7. Send the episode.","A confirmation shows an episode number in the form EP-26-nnnn and the episode appears at the top of the list.","Not run"
+"UAT-102","1 - Intake","Negative","The admission reason cannot be left empty","A patient has been chosen and the form is open.","1. Leave the reason empty.
+2. Press Review the episode.","The reason field is marked in red with an explanation and the review step does not open.","Not run"
+"UAT-103","1 - Intake","Negative","The coding checks must be confirmed","A funding stream that needs clinical review is chosen.","1. Fill in the reason.
+2. Press Review without confirming the checks.","A warning explains that the coding checks must be confirmed and the episode is not sent.","Not run"
+"UAT-104","1 - Intake","Happy path","Register a patient who is not in the dataset","The intake screen is open.","1. Search for a name that does not exist.
+2. Press Register a new patient.
+3. Fill in the fields.
+4. Save.","The new patient is selected with a patient number in the form PT-nnnn and the episode can continue.","Not run"
+"UAT-105","1 - Intake","Boundary","An expedited episode needs a reason","The form is open with a patient chosen.","1. Choose Expedited.
+2. Leave the reason empty.
+3. Press Review.","The episode is held and the screen asks for a written reason for the expedited priority.","Not run"
+"UAT-106","2 - Episodes","Happy path","Filter the episode list by status","The episode list is open.","1. Choose a status in the Status filter.
+2. Read the list and the counts.","Only episodes with that status are listed and the counts change to match.","Not run"
+"UAT-107","2 - Episodes","Happy path","Search by patient number","The episode list is open.","1. Type a patient number (PT-nnnn) in the search box.","Only that patient's episodes are listed.","Not run"
+"UAT-108","2 - Episodes","Negative","An empty result is explained","The episode list is open.","1. Type a string that matches nothing.","An empty state says nothing matched and offers to clear the filters.","Not run"
+"UAT-109","2 - Episodes","Permission","A hospital sees only their own episodes","The episode list is open.","1. Switch the user to the hospital in the header.
+2. Read the list.","Only that hospital's episodes are listed and the coding actions are not offered.","Not run"
+"UAT-110","2 - Episodes","Permission","A reviewer cannot run the grouper","The episode list is open.","1. Switch to a reviewer.
+2. Open a coded episode.","The grouping action is not offered; the screen says which role may take it.","Not run"
+"UAT-111","2 - Episodes","Happy path","Mark an episode coded","Signed in as a coder, an episode is at Awaiting coding.","1. Open the episode.
+2. Press Mark coded.","The status becomes Coded, the audit trail gains an entry with the coder's name and the time, and the list shows the new status.","Not run"
+"UAT-112","2 - Episodes","Happy path","Run the grouper","An episode is at Coded.","1. Press Run the grouper.","The status becomes Grouped, the coded counts are recorded, and the classification screen becomes reachable.","Not run"
+"UAT-113","2 - Episodes","Negative","A rejection needs a reason","An episode that is not yet settled is open.","1. Press Reject.
+2. Leave the reason empty.
+3. Confirm.","The rejection is refused and the dialog asks for a reason.","Not run"
+"UAT-114","2 - Episodes","Happy path","Reject an episode","An episode that is not yet settled is open.","1. Press Reject.
+2. Type a reason.
+3. Confirm.","The status becomes Rejected, the reason is in the audit trail, and the episode no longer counts as open work.","Not run"
+"UAT-115","2 - Episodes","Boundary","Overdue episodes are marked","The episode list is open.","1. Look at the target column for an episode created more than three working days ago and still open.","The row shows the target as overdue in the danger colour and the over-target count includes it.","Not run"
+"UAT-116","3 - Grouping","Happy path","The coding panel shows what was done","A grouped episode is open.","1. Open the coding screen.
+2. Read the coding panel.","The panel lists the coding steps, the source of each, and the result, including the length-of-stay check.","Not run"
+"UAT-117","3 - Grouping","Happy path","Earlier episodes for the same patient","A patient with more than one episode is open.","1. Read the previous episodes table.","Every earlier episode for that patient is listed with its date, MDC and classification status.","Not run"
+"UAT-118","4 - Classification","Happy path","Draft and issue a classification","An episode at Grouped is open on the classification screen.","1. Write the payment text.
+2. Press Save draft.
+3. Press Issue classification.
+4. Tick the attestation.
+5. Press Issue and release.","The classification is issued, the status becomes Classification issued, the signature block shows the reviewer and the time, and the episode becomes Claim settled.","Not run"
+"UAT-119","4 - Classification","Negative","A classification cannot be issued without the payment text","The classification screen is open for a draft.","1. Clear the payment text.
+2. Press Issue classification.","The dialog does not open; the field is marked in red with an explanation.","Not run"
+"UAT-120","4 - Classification","Negative","The attestation is required","The screen is open with the payment text written.","1. Press Issue classification.
+2. Do not tick the attestation.
+3. Press Issue and release.","The issue is refused and a message explains that the attestation must be ticked.","Not run"
+"UAT-121","4 - Classification","Happy path","An issued classification is read-only","An issued classification is open.","1. Try to change the payment text.","The text cannot be edited; the only action offered is to add an adjustment note.","Not run"
+"UAT-122","4 - Classification","Happy path","Add an adjustment note","An issued classification is open.","1. Press Add an adjustment note.
+2. Write a note.
+3. Save.","The note appears under the classification with the reviewer's name and the time, and the payment text is unchanged.","Not run"
+"UAT-123","4 - Classification","Negative","An empty adjustment note is refused","The adjustment note dialog is open.","1. Press Save with an empty note.","The note is refused with a message and the dialog stays open.","Not run"
+"UAT-124","4 - Classification","Happy path","A coding query records who was told","A draft classification is open.","1. Tick Coding query.
+2. Leave the person told empty.
+3. Press Issue classification.","The issue is refused; the screen asks for the person told and the method.","Not run"
+"UAT-125","4 - Classification","Happy path","The query appears on the issued classification","A classification with a query has been issued.","1. Read the issued classification.","The query is shown in a warning block with the text, the person told and the time, above the signature.","Not run"
+"UAT-126","5 - Data","Happy path","Reset the demo","The demo has been used and something has been created.","1. Press Reset in the header and confirm.","The seeded dataset returns, the created episode is gone, and the counts match the seed.","Not run"
+"UAT-127","5 - Data","Happy path","Work survives a reload","An episode has been created or a classification issued.","1. Reload the page.","The change is still there and the audit trail still shows it.","Not run"
+"UAT-128","5 - Data","Boundary","The demo clock is fixed","The demo is open.","1. Read the clock in the header.
+2. Compare the targets on the list with it.","The clock reads the seeded time, so targets and overdue counts read the same on every machine.","Not run"
+"UAT-129","6 - Package","Happy path","The three versions open from their own folders","The package folder is open in a file browser.","1. Open v1/index.html.
+2. Open v2/index.html.
+3. Open v3/index.html.","Each version opens on its own home page with its own version chip and links to the other two.","Not run"
+"UAT-130","6 - Package","Happy path","v1 is static","v1/index.html is open.","1. Open the intake screen.
+2. Fill in the form.
+3. Press the send button.","Nothing is saved and no validation runs; the page explains that version 1 shows the shape only.","Not run"
+"UAT-131","6 - Package","Happy path","v2 validates but does not save","v2/index.html is open.","1. Try to continue with an empty reason.
+2. Reload after a successful step.","Validation blocks the empty reason, and after a reload nothing entered is kept.","Not run"
+"UAT-132","6 - Package","Happy path","The changelogs explain each version","The package folder is open.","1. Open v1/CHANGELOG.md, v2/CHANGELOG.md and v3/CHANGELOG.md.","Each states what that version contains, what changed from the one before, and what is still missing.","Not run"
+"UAT-133","6 - Package","Happy path","The dataset opens in SQLite","A terminal with sqlite3 is available.","1. Run sqlite3 demo.db < data/drgksa_seed.sql.
+2. Run SELECT COUNT(*) FROM orders; and SELECT COUNT(*) FROM reports;.","The seed loads without a foreign-key error and the counts match the row-count block on the v3 home page.","Not run"
+"UAT-134","6 - Package","Happy path","The worklist view returns rows","The seed has been loaded.","1. Run SELECT patient_name, episode_status, funding_stream FROM v_worklist LIMIT 5;.","Five rows return, each with a patient, a status and a funding stream.","Not run"
+"UAT-135","6 - Package","Boundary","The UAT pack matches these cases","uat/uat.html is open.","1. Compare the case identifiers with this document.","Every case here appears once in the pack and the Result column reads Not run.","Not run"
+"UAT-136","7 - Access","Permission","The administrator cannot issue a classification","Switch the user to the programme administrator.","1. Open a draft classification.","The issue action is not offered; the screen explains that only a reviewer may issue.","Not run"
+"UAT-137","7 - Access","Permission","The hospital sees the issued classification","Switch the user to the hospital that submitted the episode.","1. Open the classification.","The issued classification is readable and no editing action is offered.","Not run"

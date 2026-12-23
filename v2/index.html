@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRGKSA v2 - functional requirements</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="index">
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark-chip"><svg width="24" height="24" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(1.2406 0.7420) scale(0.997101)"><path d="M 305.25 120.68 A 144 144 0 0 1 305.25 391.32" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><path d="M 206.75 391.32 A 144 144 0 0 1 206.75 120.68" fill="none" stroke="#0E7490" stroke-width="56" stroke-linecap="round"/><circle cx="256" cy="256" r="44" fill="#06B6D4"/></g></svg></span>
+      <span class="brand-name">DRGKSA</span>
+      <span class="brand-tag">Case-based DRG payment</span>
+    </a>
+    <span class="spacer"></span>
+    <span class="version-chip">Version <b>2</b> &middot; functional requirements</span>
+    <span class="who"><span class="avatar">MO</span><span class="name">Maha Al Otaibi</span></span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav">
+      <div class="group">
+        <div class="group-label">Flow 1 - episode intake</div>
+        <a href="intake.html">Episode intake</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Flow 2 - worklist</div>
+        <a href="worklist.html">Episodes</a>
+        <a href="study.html">Grouping and drg and payment</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Flow 3 - reporting</div>
+        <a href="report.html">Classification and sign-off</a>
+      </div>
+      <div class="group">
+        <div class="group-label">Other versions</div>
+        <a href="../v1/index.html">v1 - proposed model</a>
+        <a href="../v3/index.html">v3 - working demo</a>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Functional requirements, screen by screen</h1>
+          <p class="sub">Version 2 covers every screen the three flows need, with the states, rules and permissions the
+            specification calls for. It is still a prototype: the screens behave, but nothing is saved.</p>
+        </div>
+      </div>
+
+      <div class="notice info" style="margin-bottom:18px">
+        <span class="ico">i</span>
+        <div><b>What changed from v1.</b> Episode search and registration, admission-date slots, all eight episode states, field validation,
+          empty and error states, coding queries, adjustment notes, and a role switch so the same screen can be seen as
+          a hospital, a coder, a reviewer or a programme administrator.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Screen map</h2><span class="hint">Click a screen name to open it</span></div>
+        <div class="table-wrap">
+          <table class="data stack-mobile">
+            <thead><tr><th>Flow</th><th>Screen</th><th>What it covers</th><th>States and rules</th></tr></thead>
+            <tbody><tr>
+                <td data-label="Flow">1. Episode intake</td>
+                <td data-label="Screen"><a href="intake.html">Episode intake</a></td>
+                <td data-label="Covers">Patient search, episode registration, funding stream, MDC, priority, admission date, coding checks, review, confirmation.</td>
+                <td data-label="States">No results, validation errors, a reason required for the expedited priority, coding checks, service error.</td>
+              </tr>
+              <tr>
+                <td data-label="Flow">2. Episodes</td>
+                <td data-label="Screen"><a href="worklist.html">Episodes</a></td>
+                <td data-label="Covers">Filter by office, funding stream, status and priority; search; target countdown; role-based actions.</td>
+                <td data-label="States">Empty result, filtered result, four role views, overdue episodes.</td>
+              </tr>
+              <tr>
+                <td data-label="Flow">2. Episodes</td>
+                <td data-label="Screen"><a href="study.html">Coding and grouping</a></td>
+                <td data-label="Covers">Patient banner, episode detail, the coding panel, status actions.</td>
+                <td data-label="States">Actions depend on the episode status; rejection needs a reason.</td>
+              </tr>
+              <tr>
+                <td data-label="Flow">3. Classification</td>
+                <td data-label="Screen"><a href="report.html">Classification and payment</a></td>
+                <td data-label="Covers">Structured classification, coding query communication, attestation dialog, issued view, adjustment note.</td>
+                <td data-label="States">Draft, validation errors, query fields required, issued, adjustment note.</td>
+              </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="card">
+          <div class="card-head"><h3>Rules the screens enforce</h3></div>
+          <div class="card-body">
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75"><li>The admission reason is required on every episode.</li>
+              <li>An expedited episode needs a written reason.</li>
+              <li>The coding checks are mandatory before an episode that needs clinical review can be sent for grouping.</li>
+              <li>Only a reviewer may draft or issue a classification.</li>
+              <li>Only a coder may move an episode from coded to grouped.</li>
+              <li>A coding query cannot be saved without recording who was told, and how.</li>
+              <li>A classification cannot be issued without the payment text and the attestation.</li>
+              <li>An issued classification is read-only; later changes go in an adjustment note.</li></ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>What v3 adds</h3></div>
+          <div class="card-body">
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75"><li>The real dataset: 24 patients, 37 episodes, 19 classifications.</li>
+              <li>Episodes created in the intake screen appear in the episode list.</li>
+              <li>Status changes and classifications are saved, and the audit trail grows.</li>
+              <li>Filters, search and counts work over the whole dataset.</li>
+              <li>Reloading the page keeps what you did.</li></ul>
+            <a class="btn secondary small" href="../v3/index.html" style="margin-top:12px">Open v3</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="tiny muted" style="margin-top:22px">Demo data. Patients, referrers and organisations are fictional.</p>
+    </main>
+  </div>
+</div>
+</body>
+</html>
